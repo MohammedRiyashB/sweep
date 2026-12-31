@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b13">
+  <title>sweep</title>
+  <link rel="stylesheet" href="/static/css/sweep.css">
+</head>
+<body class="theme-midnight">
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="sweep home"><span class="brand-mark">s</span><span>sweep</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="home">Home</button>
+      <button class="nav-item" data-view="apps">Apps</button>
+      <button class="nav-item" data-view="video">Discover</button>
+      <button class="nav-item" data-view="favourites">My list</button>
+    </nav>
+    <div class="top-actions">
+      <button class="round-btn" id="search-open" aria-label="Search">⌕</button>
+      <button class="round-btn" id="remote-open" aria-label="Remote">⌘</button>
+      <button class="avatar" id="profile-open" aria-label="Profile">R</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR TV, REIMAGINED</div>
+        <h1>Everything<br><em>in one place.</em></h1>
+        <p>Your entertainment, apps and games. One beautiful home for your screen.</p>
+        <div class="hero-actions"><button class="primary-btn" id="explore-btn">Explore apps <span>→</span></button><button class="ghost-btn" id="pair-btn">Connect phone <span>↗</span></button></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-screen"><div class="screen-top"><span>sweep</span><span>◉ LIVE</span></div><div class="screen-glow"></div><div class="screen-word">PLAY<br><b>YOUR WAY</b></div><div class="screen-bottom"><span>DISCOVER SOMETHING NEW</span><span>✦</span></div></div><div class="floating-tile tile-one">▶</div><div class="floating-tile tile-two">♫</div><div class="floating-tile tile-three">⌁</div></div>
+    </section>
+    <section class="section-row"><div><div class="section-kicker">YOUR COLLECTION</div><h2>Continue exploring</h2></div><button class="text-btn" data-view="apps">View all <span>→</span></button></section>
+    <section class="app-grid" id="app-grid" aria-label="Apps"></section>
+    <section class="section-row lower-row"><div><div class="section-kicker">MAKE IT YOURS</div><h2>Quick access</h2></div></section>
+    <section class="quick-cards">
+      <button class="quick-card" data-action="settings"><span class="quick-icon">⚙</span><span><b>Personalise</b><small>Make sweep yours</small></span><span class="arrow">↗</span></button>
+      <button class="quick-card" data-action="remote"><span class="quick-icon">⌘</span><span><b>Phone remote</b><small>Control from your phone</small></span><span class="arrow">↗</span></button>
+      <button class="quick-card" data-action="screensaver"><span class="quick-icon">✧</span><span><b>Ambient mode</b><small>Relax your screen</small></span><span class="arrow">↗</span></button>
+    </section>
+  </main>
+  <footer class="footer"><span>© sweep</span><span id="clock">--:--</span><span>Made for the big screen</span></footer>
+  <div class="overlay hidden" id="search-modal"><div class="modal search-modal"><button class="modal-close" data-close>×</button><div class="section-kicker">FIND YOUR NEXT FAVOURITE</div><h2>Search sweep</h2><input id="search-input" class="search-input" placeholder="Search apps and categories…" autocomplete="off"><div id="search-results" class="search-results"></div></div></div>
+  <div class="overlay hidden" id="settings-modal"><div class="modal"><button class="modal-close" data-close>×</button><div class="section-kicker">YOUR SPACE</div><h2>Settings</h2><div class="setting-line"><div><b>Appearance</b><small>Choose your sweep atmosphere</small></div><select id="theme-select"><option value="midnight">Midnight</option><option value="aurora">Aurora</option><option value="light">Light</option></select></div><div class="setting-line"><div><b>Ambient screensaver</b><small>Start a calm full-screen view</small></div><button class="secondary-btn" data-action="screensaver">Preview</button></div><div class="setting-line"><div><b>Phone remote</b><small>Pair your phone with this TV</small></div><button class="secondary-btn" data-action="remote">Open remote</button></div><div class="setting-line"><div><b>Navigation</b><small>Use arrow keys and Enter on your TV remote</small></div><span class="muted">Enabled</span></div></div></div>
+  <div class="overlay hidden" id="pair-modal"><div class="modal pair-modal"><button class="modal-close" data-close>×</button><div class="section-kicker">SWEEP REMOTE</div><h2>Connect your phone</h2><p>Open this website on your phone and enter this pairing code.</p><div class="pair-code" id="pair-code">------</div><div class="muted" id="pair-status">Waiting for connection…</div><button class="secondary-btn" id="new-pin">Generate new code</button><p class="small-note">Phone and TV must both be online. Keep this page open while pairing.</p></div></div>
+  <div class="overlay hidden" id="profile-modal"><div class="modal"><button class="modal-close" data-close>×</button><div class="section-kicker">PROFILE</div><h2>Welcome to sweep</h2><p>Your personal TV space. Profile syncing can be connected when account sign-in is added.</p><div class="profile-chip"><span class="avatar">R</span><span><b>Viewer</b><small>Local profile</small></span></div></div></div>
+  <div id="screensaver" class="screensaver hidden"><div class="save-logo">sweep</div><div class="save-time" id="save-time"></div><div class="save-date" id="save-date"></div><button class="save-exit" id="save-exit">Press to return</button></div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/js/tv.js"></script>
+</body></html>
